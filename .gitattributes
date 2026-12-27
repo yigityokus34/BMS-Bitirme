@@ -1,0 +1,10 @@
+# GitHub Linguist language classification
+# Exclude generated DRC HTML report & non-code hardware/manufacturing files so GitHub shows C accurately
+manufacturing/drc/*.html linguist-generated=true
+manufacturing/** linguist-documentation=true
+hardware/** linguist-documentation=true
+docs/** linguist-documentation=true
+
+# Mark vendor libraries (STM32 HAL, CMSIS, FreeRTOS) as vendored so BMS application C code dominates stats
+firmware/Drivers/** linguist-vendored=true
+firmware/Middlewares/** linguist-vendored=true

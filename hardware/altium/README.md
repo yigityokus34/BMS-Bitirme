@@ -1,16 +1,16 @@
-# 🛠️ Altium Designer 26 Kaynak Projesi (Rev 3.23)
+# 🛠️ Altium Designer 26 Kaynak Projesi
 
-Bu klasör **BMS Rev 3.23** kartının eksiksiz Altium Designer kaynak projesini içerir. `.PrjPcb` dosyasının tüm bağıl yolları (`Schematics\`, `Libraries\`, `Libraries\3D_STEP\`) orijinal yapısıyla korunmuştur.
+Bu klasör **8S1P LiFePO₄ Aviyonik BMS** kartının eksiksiz Altium Designer kaynak projesini içerir. `.PrjPcb` dosyasının tüm bağıl yolları (`Schematics\`, `Libraries\`, `Libraries\3D_STEP\`) orijinal yapısıyla korunmuştur.
 
 ## 📂 İçerik
 
-- **`BMS_8S1P_Avionics_Rev3.PrjPcb`** — Ana proje dosyası *(dosya adında `Rev3` yazar, içerik **Rev 3.23** son sürümüdür)*.
-- **`BMS_8S1P_Avionics_Rev3.PcbDoc`** — 160 × 110 mm, 4 katmanlı, 0 DRC hatalı son PCB tasarımı.
+- **`BMS_8S1P_Avionics_Rev3.PrjPcb`** - Ana proje dosyası.
+- **`BMS_8S1P_Avionics_Rev3.PcbDoc`** - 160 × 110 mm, 4 katmanlı, 0 DRC hatalı son PCB tasarımı.
 - **Output Job Dosyaları (`.OutJob`):**
-  - `BMS_Rev3_4_Production.OutJob` — Gerber RS-274X, Excellon Drill, Pick & Place, BOM çıktıları.
-  - `BMS_Rev3_5_SchematicPDF.OutJob` — Aranabilir 7 sayfa şematik PDF çıktısı.
-  - `BMS_Rev3_19_Visuals.OutJob` — 2B katman ve 3B kart görselleri.
-  - `BMS_Rev3_23_DRC.OutJob` — Batch Design Rule Check raporu.
+  - `BMS_Rev3_4_Production.OutJob` - Gerber RS-274X, Excellon Drill, Pick & Place, BOM çıktıları.
+  - `BMS_Rev3_5_SchematicPDF.OutJob` - Aranabilir 7 sayfa şematik PDF çıktısı.
+  - `BMS_Rev3_19_Visuals.OutJob` - 2B katman ve 3B kart görselleri.
+  - `BMS_Rev3_23_DRC.OutJob` - Batch Design Rule Check raporu.
   - *Not:* `.OutJob` çıktı yolları ilk tasarım bilgisayarına göredir; yeni çıktı almadan önce çıktı klasörünü değiştirin.
 
 ### 📑 Şematik Sayfaları (`Schematics/`)
@@ -30,4 +30,4 @@ Bu klasör **BMS Rev 3.23** kartının eksiksiz Altium Designer kaynak projesini
 - **`Libraries/3D_STEP/`** altında **42 adet** gerçek bileşen 3B STEP (`.stp` / `.STEP`) modeli.
 
 ## 💡 KiCad ile Açma Notu
-Altium Designer lisansınız yoksa **KiCad 8+** üzerinden `Dosya → KiCad Dışı Projeyi İçe Aktar → Altium Projesi` yoluyla `.PrjPcb` dosyası incelenebilir. Bu aktarım yolu proje için doğrulanmamıştır; aktarılan kopyayı doğrudan üretime göndermeyin, mutlaka [`../../docs/01_Sematik_7_Sayfa.pdf`](../../docs/01_Sematik_7_Sayfa.pdf) ile karşılaştırın.
+Altium Designer lisansınız yoksa **KiCad 8+** üzerinden `Dosya -> KiCad Dışı Projeyi İçe Aktar -> Altium Projesi` yoluyla `.PrjPcb` dosyası incelenebilir. Bu aktarım yolu proje için doğrulanmamıştır; aktarılan kopyayı doğrudan üretime göndermeyin, mutlaka [`../../docs/01_Sematik_7_Sayfa.pdf`](../../docs/01_Sematik_7_Sayfa.pdf) ile karşılaştırın.
