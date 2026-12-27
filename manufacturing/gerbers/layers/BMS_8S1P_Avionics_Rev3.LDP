@@ -1,0 +1,3 @@
+Layer Pairs Export File for PCB: C:\Users\mertt\pcb-agent-studio\pcb-agent-studio\workspace\bms_altium_build\BMS_8S1P_Avionics_Rev3.PcbDoc
+LayersSetName=Top_Bot_Plated_Thru_Holes|DrillFile=bms_8s1p_avionics_rev3-plated.txt|DrillLayers=gtl,g1,g2,gbl
+LayersSetName=Top_Bot_NonPlated_Thru_Holes|DrillFile=bms_8s1p_avionics_rev3-nonplated.txt|DrillLayers=gtl,g1,g2,gbl

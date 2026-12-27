@@ -1,0 +1,364 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD26\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">26.12.2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">20:20:02</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:02</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\mertt\pcb-agent-studio\pcb-agent-studio\workspace\bms_altium_build\BMS_8S1P_Avionics_Rev3.PcbDoc" class="file"><acronym title="C:\Users\mertt\pcb-agent-studio\pcb-agent-studio\workspace\bms_altium_build\BMS_8S1P_Avionics_Rev3.PcbDoc">C:\Users\mertt\pcb-agent-studio\pcb-agent-studio\workspace\bms_altium_build\BMS_8S1P_Avionics_Rev3.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+</table>
+</td>
+</table><a name="IDFYWGIKUY4DVWBXUIQY5XBMUMI3GUTIM4F0TSBPPZIHOYBWVL2XD"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDFD2TPFGHNMMZBOGIL244Y0Z2BJ1OLYPFR2RMZYJHSKOD15V4AXTC">Clearance Constraint (Gap=9.842mil) (InPoly),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDWUIDXH0EPY3KKQOMJB2ABTUSAKP4DAFK1AHK0RNAV5CGYSTHDGWP">Clearance Constraint (Gap=7.087mil) (OnOutside),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDVZOXBKNFJQFRPASMKXCVMKKZJL4WXBWB2USZYIIU3ERY1CDK0L4B">Clearance Constraint (Gap=5.906mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDGZT1OWECHXMSLSO3ZVCQVCWHSOCVDAU550SBJK0LB44PH3KOCRP">Clearance Constraint (Gap=14.961mil) (InNet('CANH_BUS')),(InNet('CANL_BUS'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID1PMFJKRZEOOVIQDUV0AETLWW0PYFT34B43RZHOHXWDFGMEJKJGBG">Clearance Constraint (Gap=19.685mil) (InNet('BAT_N_PWR') Or InNet('S_FET') Or InNet('DD') Or InNet('PACK_N') Or InNet('PACK_P')),(InNet('BAT_N_PWR') Or InNet('S_FET') Or InNet('DD') Or InNet('PACK_N') Or InNet('PACK_P'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDINHXKOEJDJ34M0BFHZ2QPJRFWLAR1IGEBXUXA2KCVQUS53FMAPQE">Clearance Constraint (Gap=275.591mil) (InNet('CANH_BUS') Or InNet('CANH_IC') Or InNet('CANL_BUS') Or InNet('CANL_IC') Or InNet('CAN_RS') Or InNet('CAN_SPLIT') Or InNet('CAN_TERM_A') Or InNet('CAN_TERM_B') Or InNet('CHASSIS') Or InNet('ISO_GND') Or InNet('NetJ501_1') Or InNet('NetJ501_4') Or InNet('NetJ501_5') Or InNet('NetJ501_6') Or InNet('NetJ501_8') Or InNet('NetJ501_9') Or InNet('NetU501_14') Or InNet('VISOIN') Or InNet('VISOOUT') Or InNet('VISO_MID')),(InAnyNet And (Not (InNet('CANH_BUS') Or InNet('CANH_IC') Or InNet('CANL_BUS') Or InNet('CANL_IC') Or InNet('CAN_RS') Or InNet('CAN_SPLIT') Or InNet('CAN_TERM_A') Or InNet('CAN_TERM_B') Or InNet('CHASSIS') Or InNet('ISO_GND') Or InNet('NetJ501_1') Or InNet('NetJ501_4') Or InNet('NetJ501_5') Or InNet('NetJ501_6') Or InNet('NetJ501_8') Or InNet('NetJ501_9') Or InNet('NetU501_14') Or InNet('VISOIN') Or InNet('VISOOUT') Or InNet('VISO_MID'))))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDOZGPJE1LXV2RO3CEML3UK3WPSL5GYG5APMXSF5LX0MAR5HXV2MMN">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDS0F0MLD3ODXVJQUQJ4RQGNFABNNIBASONOUG4FCAD4SWBRYK4SGJ">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDHONHIVDZGM3BMNVIAHMIHX25RPFLBY3SAPUDTUHBXTUMI1XYG2YD">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDVRX2EMK3DFABCHCLLPQEST0HGESERRXNRTVGUOERHE0JSB0IASDP">Width Constraint (Min=5.906mil) (Max=590.551mil) (Preferred=9.842mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDKCYVOKQRIOBPMHZGJSHVFE0X4CSR2ICQ54BOJAN0VAWHRKBZXM4I">Width Constraint (Min=5.906mil) (Max=590.551mil) (Preferred=10mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDCTENTWE3VSRHBHODVNV0P4XWCLEUKLXLUAI0MWGEC1EZ2LFCQTIB">Width Constraint (Min=9.842mil) (Max=984.252mil) (Preferred=590.551mil) ((Not InPoly) And (InNet('BAT_N_PWR') Or InNet('S_MID') Or InNet('S_FET') Or InNet('DD') Or InNet('PACK_N') Or InNet('PACK_P')))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDC1RTY3N1BEHXKWKM3CPVXCTIMKEGN3QP4U4ZHIF1TE0M554S0HCE">Width Constraint (Min=6.299mil) (Max=10mil) (Preferred=10mil) (InNet('CANH_BUS') Or InNet('CANL_BUS'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDD4RIZ2Q13VSWHI43OWBSVGMD5GFOAV4WBWOB0JPYT1BARSC4OS1">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDREQBFAI0RACJFVWGHNZORB2XNOMPOSPHMQ0MY5HMUZBRIYRLXJON">Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID0LRFI2YNYLC2HWPT5T1RKPJKDD2MCS12B3WDGNKLRKFGD4ZSCJQB">Hole Size Constraint (Min=1mil) (Max=100mil) (Not ((IsPad And Not InAnyComponent) Or InComponent('J1_BAT_N') Or InComponent('J1_BAT_P') Or InComponent('J2_PACK_N') Or InComponent('J501')))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXND35Q3Z0JB0BL12Z43ROTVT1BKZVY2TZ4ERVTGYIRDKKTXDRLFB">Hole Size Constraint (Min=1mil) (Max=212.6mil) ((IsPad And Not InAnyComponent) Or InComponent('J1_BAT_N') Or InComponent('J1_BAT_P') Or InComponent('J2_PACK_N') Or InComponent('J501'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDCKFCWHZGLU4ZCATC2SBBBZTXRIYCEU0M1VQICPFU21JZ5W0TCGEK">Hole To Hole Clearance (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDYB50Q3G5A2HHJKMXOUP3O0RAYNGGWYPBJZ1GGKJFTD11EJ4T21MD">Minimum Solder Mask Sliver (Gap=3.937mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID1IYPXDB4ECO5ISLHEHXUQUXS5KTAALKLXWFLVS05D4CPA2SSBCI">Silk To Solder Mask (Clearance=5.906mil) (IsPad),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDIYO0S3HSDY5GLOKAOVUG51LHTHFHGZNHHDRHQDBEFPZI4EYMO50H">Silk to Silk (Clearance=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID2ZGTKDPKW4I4CLLFZVUKPHGCNCTMVTRLDVWSMG2BJIV1PQAPW3">Net Antennae (Tolerance=0mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDRB5LHBL0DF1FHBNK4DFNKTF13KUAE34S2AUXPSFHRVB1GGCYFFZJ">Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br></body>
+</html>

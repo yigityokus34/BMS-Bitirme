@@ -1,0 +1,367 @@
+================================================================================
+BMS 8S1P AVIONICS SMART BMS - REV 3.23 PRODUCTION RELEASE
+PCB FABRICATION & ASSEMBLY NOTES (TR / EN)
+================================================================================
+Project : BMS_8S1P_Avionics_Rev3 (Rev 3.23)
+Date    : 2026-12-26, final export (Rev 3.23, 19:31:57): 12 dead-copper islands on L3 GND (197 mm2) removed (RemoveDead=True);
+          polygon air-gap rule Clearance_InPoly_025mm (InPoly -> All, 0.25 mm) added and all 45 polygons rebuilt/repoured;
+          ALL remaining sub-0.180 mm tracks across ALL 4 layers (L1 16, L3 58, L4 10; 15 tight outer segments nudged octilinearly) widened to >= 0.180 mm (0 tracks < 0.180 mm anywhere on the board); 4 known + 93 off-center signal vias snapped to center (GEO-09/GEO-10 = 0);
+          MH3 and MH6 converted from floating PTH to NPTH with L2/L3 cutouts; NT1.2 GND reinforced (0.80 mm + 2 tented vias);
+          CANL_BUS rerouted east of L501 + 2nd ISO_GND via at D501.3 (<= 1.45 mm); 2221 static teardrops regenerated (InPoly >= 0.250 mm,
+          IST-01 >= 0.200 mm, IST-10 >= 0.203 mm); D6 aligned to BAS16 (BAS16_R1_00001) and R_PTO set to 180 k (ERA-3AEB184V) across schematic, PCB, P&P, and BOM; replaces every earlier file set.
+Altium 26 rule check : REAL Altium 26 GUI Batch Design Rule Check run on this saved Rev 3.23 final 0.18mm board (2026-12-26 20:20:02;
+                       archived as Design Rule Check - BMS_8S1P_Avionics_Rev3.drc/.html):
+                       Violations Detected : 0 | Waived Violations : 0 across all active rules (including Clearance_InPoly_025mm = 0.25 mm,
+                       Outer 2oz = 0.18 mm, Default = 0.15 mm, CAN_120Ohm = 0.38 mm, Power_Buses = 0.50 mm, ISO_Barrier = 7.00 mm,
+                       Short-Circuit, Un-Routed Net, Modified Polygon, Width x4, Routing Topology, Power Plane Connect, Hole Size x2,
+                       Hole-to-Hole, Minimum Solder Mask Sliver 0.10 mm, Silk-to-Solder-Mask 0.15 mm, Silk-to-Silk 0.254 mm, Net Antennae, Height).
+                       Altium 26 GUI Properties -> Health Check -> Check All (2026-12-26 12:39): 0 issues (Zero-Area Regions = 0,
+                       Dead Copper = 0 across L1-L4 Gerbers, Orphaned Copper = 0, Unrouted = 0).
+                       Independent Gerber/Drill/3D-netlist/clearance/geometry checks all passed with 0 violations
+                       (304 nets, 0 shorts, 0 opens, 1174 PTH + 6 NPTH = 1180 holes, CAN ISO L1=7.417 mm / L2-L3=7.780 mm / L4>=8.9 mm,
+                       Q4.3 cross-section = 0.3017 mm2 >= 0.20 mm2, IST-08 = 49/49 PASS 0 breaches, 6 exception CSVs = 0 diffs).
+                       Hole limit 2.54 mm; the 6 mounting holes (all NPTH), 3 lug holes and
+                       2 shell posts of J501 (3.2 / 5.3 mm) have their own rule with 5.40 mm.
+                       File sets before this one should not be used.
+Schematic check      : UNROUTED = 0 | SCH = PCB = 394/394 components, 0 pin-net mismatch
+Geometry referee     : 0 violations (0 acute hooks, 0 non-octilinear tracks, 0 pinches, 0 via-edge contacts GEO-10,
+                       0 overlapping vias); clearance scan 0 (outer 0.18 mm / inner 0.15 mm); dead copper 0 (L1-L4 Gerbers)
+Totals : 394 items = 358 mounted parts (284 Top + 74 Bottom) + 34 bare test points + 2 DNP (C_Y1, J301)
+Ratings: 50 A continuous ONLY with the five soldered copper strips (section 4, step 3) AND with a heatsink (<= 5 C/W total) and/or moving air, released
+         after the thermal-camera test in section 5 / 84 A peak 5 s / Layer-2 hardware trip 102.4 A (INA240 + R_SH1)
+
+--------------------------------------------------------------------------------
+1. PCB FABRICATION (PCB URETIM SARTNAMESI)
+--------------------------------------------------------------------------------
+- Board            : 160.00 x 110.00 mm, 4-layer rigid, FR-4 Tg >= 170 C, 1.60 mm +/-10 %
+- Copper           : L1 Top (.GTL) and L4 Bottom (.GBL): FINISHED copper >= 70 um (2 oz).
+                     L2 (.G1, GND + ISO split) and L3 (.G2, PWR/SIG): 1 oz (35 um).
+                     NOTE: order "2 oz finished outer". If the fab quotes 2 oz as BASE foil,
+                     the plated finished copper is thicker (~80-90 um) - that is acceptable.
+                     Do NOT accept 1 oz outer: the 50 A path and the 0.18 mm outer clearance
+                     rule were sized for 2 oz.
+- Min track/space  : 0.18 mm min track width on ALL 4 layers (0 tracks < 0.180 mm); min space 0.15 mm inner, 0.18 mm outer (2 oz etch compensation)
+- Vias             : 0.30 mm drill / 0.60 mm pad (signal), 0.60 / 1.00 mm and 3x 0.65 / 1.05 mm
+                     (high-current feeds, same net, >= 0.30 mm hole to hole), 1x 0.40 / 0.80 mm (VIN_FILT), tented both sides
+                     outside the bare solder windows. No via inside an SMD pad, with ONE exception:
+                     the exposed pad of U401 (LM5164) has six 0.30 mm GND thermal vias. They are
+                     tented on L4 (solder mask, no opening, as in the .GBS file), not filled. The .GTP paste
+                     opening on this pad is one window of about 1.8 x 2.7 mm (61 % of the pad);
+                     the stencil house may split it into panes. All other vias:
+                     barrel plating >= 25 um average, >= 20 um minimum at any point
+                     (IPC-6012 Class 3 value). The 50 A path was sized for this: THE FAB MUST
+                     CONFIRM IT IN THE QUOTATION.
+- Teardrops        : 2221 straight teardrops (static copper regions) at track entries of vias (1159) and pads (1062) on L1 (1388), L3 (326) and L4 (507).
+                     They are part of the design: do not remove them in CAM. Note for layout revisions: teardrops are static;
+                     after any copper change, regenerate them and rerun the check (min foreign pour gap >= 0.250 mm, IST-01 >= 0.200 mm).
+- Holes            : 1180 total (1174 PTH + 6 NPTH), see .DRR. All 6 mounting holes MH1-MH6 are 3.20 mm NPTH (with L2/L3 cutouts).
+                     Holes of different nets are >= 0.50 mm apart, edge to edge. J1_BAT_P, J1_BAT_N, J2_PACK_N use
+                     a 5.30 mm PTH in an 11.0 mm 2 oz pad + 7 stitched 0.60 mm barrels
+                     (bolted M5 cable-lug pad, Rev 3.21+). NO press-fit holes, standard
+                     +/-0.10 mm drill tolerance is fine.
+- Accepted deviation: 69 pairs of vias on different nets are closer than our own 1.15 mm centre rule
+                     (minimum 0.80 mm centre, 0.50 mm hole to hole, 0.20 mm copper). Owner decision; DRC clean.
+- Surface finish   : ENIG recommended (flat pads for the 0.5 mm pitch LQFP-100 / TQFP-48, best for
+                     hand assembly). Lead-free HASL is acceptable.
+- Mask web         : 0.125 mm minimum between the 0.5 mm pitch pads. Do not merge the openings.
+- Stack-up         : SYMMETRICAL 4-layer FR-4 Tg >= 170 C, total finished thickness 1.60 mm +/-10 % (each prepreg >= 2 glass plies):
+                       L1 Top Copper    : 70 um (2 oz finished)
+                       Prepreg L1-L2    : 2x 2116 glass cloth (~50 % resin), 0.21 mm +/-10 %, Dk = 4.2 @ 1 GHz (Df <= 0.02)
+                       L2 Inner Copper  : 35 um (1 oz) — GND (control) + ISO_GND (CAN) + Power plane above Y = 67 mm (S_FET, PACK_N, BAT_N_PWR)
+                       Core L2-L3       : FR-4 Tg170, 1.04 mm +/-10 %, Dk = 4.4 @ 1 GHz
+                       L3 Inner Copper  : 35 um (1 oz)
+                       Prepreg L3-L4    : 2x 2116 glass cloth (~50 % resin), 0.21 mm +/-10 %, Dk = 4.2 @ 1 GHz (symmetrical to L1-L2)
+                       L4 Bottom Copper : 70 um (2 oz finished)
+                     Fab must confirm this stack-up table (dielectric thickness, glass style >= 2 plies, resin %, Dk, tolerance) in quotation.
+                     No fab controlled-impedance coupon required (CANH/CANL w=0.18 mm, s=0.38 mm on L1 gives Zdiff = 123.7 ohm on 2x2116 and is electrically lumped).
+- Bare windows     : the mask openings over the power copper are intended. THE FAB APPLIES NO SOLDER BUILD-UP, only the
+                     surface finish. Copper strips are soldered there during ASSEMBLY (section 4, step 3).
+                     The window over DD (X 43-106 / Y 80-87.6, both sides) stays bare: no strip.
+                     Vias inside the windows are open by design.
+- Solder mask      : Green LPI both sides. Silkscreen: white both sides.
+                     The legend is already clipped in the design: no line or text closer than 0.15 mm to a mask opening.
+- CAN isolation    : two 2.0 mm milled slots on .GM1 (X 127.5-129.5 mm). Do not bridge
+                     the 7.4 mm isolation gap with copper.
+- E-test           : 100 % flying-probe netlist test required.
+- Quotation must state in writing: 2 oz finished outer copper, barrel plating >= 25 um average,
+                     Tg >= 170 C and the milled slots. A low-cost standard service may not include these.
+
+--------------------------------------------------------------------------------
+2. FILES (Gerber RS-274X + Excellon, metric)
+--------------------------------------------------------------------------------
+.GTL L1 Top 2oz | .G1 L2 1oz | .G2 L3 1oz | .GBL L4 Bottom 2oz
+.GTS/.GBS mask | .GTP/.GBP paste | .GTO/.GBO silk | .GM1 outline + slots | .GKO keep-out
+-Plated.TXT / -NonPlated.TXT drill | .DRR drill report | .LDP layer pairs | .REP/.EXTREP
+ZIP : BMS_8S1P_Avionics_Rev3_23_GERBER_DRILL.zip
+P&P : PickPlace_Top_Rev3_23.csv (284), PickPlace_Bottom_Rev3_23.csv (74), PickPlace_ALL_Rev3_23.csv (358)
+      (Mid X/Y = component origin; TP1..TP34, C_Y1 and J301 (DNP) excluded; J1/J2 are bolted pads, not placed)
+BOM : BMS_8S1P_FINAL_BOM_TR.xlsx (Rev 3.23, 129 line items; buy the code in column T)
+STRIPS  : BAKIR_SERITLER_REV3_23.pdf (1:1) and BAKIR_SERITLER_REV3_23.dxf - the five copper strips A to E
+DRAWING : MONTAJ_CIZIMI_REV3_23.pdf - both sides, pin 1, polarity list and part list by designator
+The 34 bare test points and the fiducials also have paste openings. Solder on them is harmless.
+Use ONLY this folder. The older PRODUCTION_REV3_4 folder has the SAME Gerber file names.
+
+--------------------------------------------------------------------------------
+3. REV 3.23 CHANGES vs REV 3.22 (ASSEMBLY MUST CHECK)
+--------------------------------------------------------------------------------
+New parts (27, plus 1 DNP option):
+  C32     100 nF 50 V X7R 0603  BOTTOM - GND to S_FET bridge beside the DSG gate track, X 41.0 / Y 67.2 (no polarity)
+  C_LRST  100 nF X7R 0603 (50 V)  Top   - latch reset AC coupling (stuck-HIGH safe)
+  Q_ACHG  MMBT5401 SOT-23       Top    - active CHG gate pull-down (off < 0.1 ms)
+  R_ACHG  10 k 0603             BOTTOM - Q_ACHG base pull-down (ACHG_B to PACK_N)
+  Q_DCHG  MMBT3904 SOT-23       Top    - BQ76952 DCHG hardware override of CHG drive
+  R_DCHG1 10 k 0603             Top    - Q_DCHG base resistor
+  R_DCHG2 100 k 0603            Top    - DCHG line pull-down while BQ is off
+  R_K2P   10 k 0603             Top    - J4 K2_P open-wire bias to +5V_L2
+  R_K2N   10 k 0603             Top    - J4 K2_N open-wire bias to +5V_L2
+  D_ACHG  BAS21 250 V SOT-23    BOTTOM - blocks PACK_N -> Q_ACHG -> +12V_L2 (CHECK ORIENTATION)
+  C_REG1  1 uF 25 V X7R 0603    BOTTOM - BQ76952 REG1 output
+  C_REGIN 100 nF 50 V X7R 0603  BOTTOM - BQ76952 REGIN/BREG input (+3V3)
+  C10B    100 nF 50 V X7R 0603  BOTTOM - U1 INA240 supply, directly under pin 6
+  R_OWP, R_OWN 100 k 0603       Top    - open-wire sense (K2_P, K2_N)
+  C_OW    1 nF 50 V C0G 0603    Top    - open-wire sense filter
+  R_PTO   180 k 0.1 % 0603      BOTTOM - precharge hardware time limit (ERA-3AEB184V, same part as R26; healthy 3000 uF reaches 28.19 V even at C_PTO -25 % / 105 C Vto=0.64 V; worst-case 105 C div100 IR + 50 nA surface leakage keeps R25 <= 5.19 W avg / 51.6 J)
+  D_PTO   BAV199 SOT-23         BOTTOM - precharge timer: charges C_PTO fast, blocks the fast discharge
+                                  (pin 1 = anode = R_PTO, pin 3 = cathode = C_PTO, pin 2 not connected).
+                                  LOW LEAKAGE TYPE, DO NOT FIT BAS16 / BAV99: hot leakage would disable the protection
+  R_PTD   10 M 1 % 0603         BOTTOM - precharge timer: slow discharge of C_PTO, limits repeated tries
+  C_PTO   2.2 uF 10 V X7R 0603  BOTTOM - precharge hardware time limit (was 1 uF; X7R only, no X5R)
+  Q_PTO   BSS138LT1G SOT-23     BOTTOM - precharge hardware time limit. No type with a gate protection diode (e.g. BSS138K)
+  C_F3    100 nF 100 V X7R 0805 BOTTOM - U401 LM5164 input, under pins 1-2
+  C_VREF  10 nF 50 V C0G 0603   BOTTOM - overcurrent threshold filter, under U3
+  R_VDRV  4.7 R 1 % 0603        BOTTOM - IR2110 supply series resistor (+12V_L2 -> +12V_DRV)
+  DZ_K2P, DZ_K2N BZX84C15 SOT-23 BOTTOM - INA240 input clamps behind R29/R30, now beside J4 (X 12.0 and 7.0 / Y 54.8;
+                                  pin 1 = anode = GND, pin 3 = cathode)
+  C_F4    100 nF 100 V X7R 0603 Top    - U401 LM5164 input, beside pins 1-2 (100 V part!)
+  C314    100 nF 50 V X7R 0603  Top    - U301 pin 100 / 99 decoupling
+  R_VREF  100 k 1 % 0603        Top    - J302 pin 1 is a voltage sense only
+  C_Y1    DNP - DO NOT FIT      Top    - option 470 pF Y1, 10 mm pitch, GND to ISO_GND, only after a
+                                  radiated emission test
+  J301    DNP - DO NOT FIT      Top    - use J303 (same SWD signals); its pads stay bare or with paste only
+Changed parts:
+  D_CHG_BLK (Top), D_ACHG (Bottom): BAS16 100 V -> BAS21LT3G 250 V, same SOT-23 pinout (1 = anode, 3 = cathode).
+                                  DO NOT FIT BAS16 HERE: in the worst corner (PACK_N pulse 130 V) they see 119 V (LTspice).
+                                  The four SOT-23 diodes D6, D8, D40, D201 are BAS16 (BAS16_R1_00001; D6 reverted from BAT54 in Tur 39 so 85 C reverse leakage on PACK_SENSE stays < 0.1 uA / < 0.07 % error instead of 3.2-30 %). D101G-D108G are BAT54. D_PTO is BAV199.
+                                  P&P files: the word BAS16 in the footprint column is only the land pattern name;
+                                  the part to fit is in the last column and in the BOM.
+  J4      2.54 mm header -> JST B2B-XH-A 2.50 mm, KEYED. Mating half: XHP-2. Pin 1 = K2P, pin 2 = K2N
+                                  (names are on the silkscreen).
+                                  NEW PLACE since the fifth export: LEFT board side, X 8.25-10.75 / Y 60.0. Seen from the top K2N is LEFT, K2P RIGHT.
+Moved on Top: Y301, C301, C302, R305 (crystal 5.4 mm from the MCU), C303, C305 (at U301 pin 49),
+  C_BST (at U401 pins 7-8)
+Moved to BOTTOM: R_FB1, R_FB2 (they were on Top), C_RIP_B - next to the U401 FB pin; C12 - at the
+  ADC pin U301.21; bare test points TP7, TP8, TP18
+New test points: TP31 AFE_REG1 (bottom), TP32 LATCH_PRE_N, TP33 OW_SNS, TP34 +12V_DRV (bottom)
+Value changes:
+  R46        100 k -> 10 k (latch reset pull-down, tau 1 ms)
+  C201C-C209C 220 nF 25 V X7R (Samsung CL10B224KA8NNNC — cell-to-cell <= 3.65 V; unified across schematic, BOM, and assembly notes)
+  R23        100 R -> 1.0 k (precharge gate, for the time limit)
+  R17        10 k -> 4.7 k, R17B 10 k -> 3.3 k, R_PD_DSG and R_PD_PRE 10 k -> 4.7 k
+             (FETs stay off while the MCU is empty and its boot loader pulls pins up)
+  R317, R318 100 R -> 1.0 k (UART, limits back-feed into an unpowered board)
+  C301, C302 18 pF -> 12 pF 50 V C0G (8 MHz crystal, drive level 70 uW, limit 100 uW)
+  Q3         MMBT5401 (schematic value; old BOM said MMBT3906)
+BOM corrections (PCB/schematic were already right):
+  C101B-C108B = 4.7 uF 16 V X7R 0603, C_SB0_GND = 2.2 uF 10 V X7R 0603,
+  C406/C407 = 22 uF 10 V X7R 1206, C220 = 2.2 uF 10 V X7R 0603, C25/C_STK1/C_STK2 = 10 uF 50 V X7R 1206.
+  All ceramic capacitors on this board are X7R or C0G. Do not fit X5R (85 C limit).
+Update of 2026-12-23 (electrical circuit unchanged):
+  R_OWP moved out from under the body of R49 (2512); since the fifth export of 2026-12-24 it is at X 16.7 / Y 60.0.
+  Silkscreen: every name is now beside its own part; cathode bar + K on TVS1, TVS2A, TVS2B, D7,
+  D_SB_RST, LED1, LED2; + on C_DAMP; pin 1 dot on U401.
+  21 GND stitching vias added in the control area (0.30 / 0.60 mm).
+  J201, J202, J203: finished hole 0.95 -> 1.15 mm, pad stays 1.75 mm. The board pitch is 2.50 mm (drill file: 20.0 mm
+  from pin 1 to pin 9). FIT GENUINE JST ONLY: J201/J202 B9B-XH-A(LF)(SN), J203 B6B-XH-A(LF)(SN), J4 B2B-XH-A(LF)(SN).
+  Not the -AM types (they have a locating boss, the board has no hole for it) and no 2.54 mm pitch copies: with 9 pins
+  they have ZERO margin. Incoming check: pin 1 to pin 9 = 20.0 mm (a 2.54 mm part measures 20.3 mm).
+  L401: both pads widened from 1.43 to 1.686 mm (inner edge 1.05 mm from the centre). They now cover
+  the land recommended by TDK for VLS5045EX and still the one of the original XAL6060.
+Update of 2026-12-24 (circuit change, bottom side near X 26 / Y 62):
+  R_PTO 1 M -> 180 k (ERA-3AEB184V, 0.1 % thin-film, same part as R26) and moved to X 28.90 / Y 64.425; C_PTO 1 uF -> 2.2 uF; new D_PTO (BAV199) and R_PTD (10 M).
+  R_PTD now sits where R_PTO was: DO NOT mix up 10 M and 180 k. Reason: with the old timer, repeated short precharge
+  tries into a shorted load were not stopped and could heat R25 (10 W) with 33 W on average (LTspice). Now 1.7 W typical
+  and 8.2 W with every datasheet leakage limit at its maximum at the same time at 105 C.
+Third export of 2026-12-25 (copper changed on .GTL, .G2 and .GBL; .G1 is the same copper written again; mask, paste, legend, drill, parts and positions unchanged):
+  2198 straight teardrops added where a track enters a via or a pad. Not added at the TO-220 power legs, Q4 and R25
+  (thermal relief kept, ring >= 0.32 mm).
+Second export of 2026-12-25 (no change to circuit, parts or positions):
+  5 vias 0.60 / 0.30 mm added, tented: BAT_N_PWR at X/Y 16.45/67.95, 17.50/67.95, 18.50/67.95; PACK_N at 112.50/94.40, 113.50/94.40.
+  Reason: the highest current in a 0.30 mm via of the 50 A path falls from 1.24 to 1.19 A (own limit 1.20 A).
+  63 names moved by at most 2.4 mm (most by 0.05-0.15 mm, TP9, TP13 and TP20 by more) so that all legend is 0.254 mm apart.
+Legend, first export of 2026-12-25 (no change to copper, mask, drill, parts or positions):
+  1104 body outline lines clipped or removed where they crossed pads or came closer than 0.15 mm to a mask opening. Small
+  parts (most 0603 and 0805) therefore have no printed outline: use MONTAJ_CIZIMI_REV3_23.pdf. Names, cathode bars, K, +,
+  1=K2P / 2=K2N and pin 1 dots are kept. Pin 1 dot of DZ2 moved above pin 1 (X 45.45 / Y 40.13); names BAT-, BAT+, R_SH2,
+  DZ1, C9, C_BST, R29, TP30, FB501A and R321 moved by up to 2.3 mm.
+Interference protection, fifth export of 2026-12-24 (one part added, some parts moved, all other connections unchanged):
+  J4 (was X 41.5-44.0 / Y 69.9) and its input parts R29, R30, C9, DZ_K2P, DZ_K2N, R_K2P, R_K2N, R_OWP, R_OWN, TP30 now stand together
+  at the left board edge, 10 ohm resistors 4.1 mm and clamps 5.7 mm from the J4 pins (clamps were 34 and 39 mm away).
+  DZ1 moved to X 20.6 (pad 1, cathode) - 6.3 / Y 65.2 and TURNED BY 180 DEG: its band is now on the RIGHT side.
+  Bottom fiducial FID4 moved from X 12.0 / Y 60.0 to X 15.2 / Y 60.0.
+  Shunt sense pair BAT_N_PWR / S_FET spread to 0.5 mm and 0.25 mm wide; 8 S_FET vias below Q4 moved by up to 0.045 mm.
+  C32 added; 12 more GND stitching vias (0.30 / 0.60 mm) at the board edges and at Y 64-67.
+Power path, fourth export of 2026-12-24 (no change to circuit, parts or positions, no track or via moved):
+  6 vias added: BAT_N_PWR 1.00 / 0.60 mm at X/Y 26.9/69.1, 26.9/70.2, 28.1/67.9, 29.0/74.0, 29.0/75.2; S_FET 0.60 / 0.30 mm at 38.3/79.4.
+  Bare windows added: top beside both pads of R_SH2 (strips D and E), bottom BAT_N_PWR window 0.6 mm longer towards the lug.
+  Silkscreen names R_SH2 and Q4 moved out of the new windows.
+  Reason: with the strips the resistance of the three 50 A nets falls from 1.55 to 0.65 mohm and no via is above the 10 K limit of
+  Saturn PCB V7.03 at 20 um plating.
+Layout, third export of 2026-12-24 (no change to circuit, parts or positions):
+  DZ1: pads 1.575 -> 1.90 mm, hole stays 1.05 mm (easier to solder).
+  LM5164 (U401): input tracks and switch track 0.40 -> 0.80 mm, 0.36 mm at the pads of C_F4 and C_BST.
+  SB_GM7 via (channel 7) moved to X 88.45 / Y 32.02: its hole cut the edge of the pad of C107G before.
+  8 vias moved away from SMD pads (C102, R_DCHG2, F105, C_OW, U3 pins 5 and 7, C302, C101G) and 2 neighbours moved with
+  them: no via hole is now closer than 0.25 mm to an SMD pad (was 0.15 mm).
+  S_FET feed beside R_SH2: vias moved by up to 0.10 mm, now >= 0.30 mm hole to hole (was 0.25 mm).
+Layout:
+  TVS1 (SMCJ48A) moved next to J2_PACK_N; R_SH2 Kelvin sense routed separately;
+  all pad exits straight, S_FET bus on L4 widened to 17 mm, copper >= 3.6 mm from the
+  centre of every M3 hole on the outer layers.
+
+--------------------------------------------------------------------------------
+4. ASSEMBLY SEQUENCE (MONTAJ SIRASI)
+--------------------------------------------------------------------------------
+0) TWO stencils are needed (top + bottom).
+1) Bottom SMT reflow (74 parts).
+2) Top SMT reflow (SAC305). AOI/X-ray LQFP-100, TQFP-48, U401 exposed pad.
+3) COPPER STRIPS A-E - MANDATORY FOR 50 A. Drawing and cutting file: BAKIR_SERITLER_REV3_23.pdf / .dxf.
+   Material: copper sheet Cu-ETP 1.0 mm (measure it: 0.90 to 1.05 mm), all five strips together 727 mm2 = 6.5 g; NOT in the BOM total.
+     BOTTOM: A S_FET      one-piece L: X 35.0-38.2 / Y 82.0-100.9 and X 35.0-104.8 / Y 97.8-100.9
+             B BAT_N_PWR  X 17.0-35.4 / Y 69.2-72.1
+             C PACK_N     one piece: X 48.8-113.6 / Y 69.5-72.9, X 110.8-113.6 / Y 69.5-79.8, X 111.8-120.7 / Y 79.6-93.7
+     TOP:    D S_FET      X 32.25-37.6 / Y 81.5-83.05, X 34.25-37.6 / Y 83.05-84.1, X 34.5-37.6 / Y 84.1-87.9
+             E BAT_N_PWR  X 26.55-30.1 / Y 68.3-73.35
+   a) Cut from ONE piece each (no butt joints), deburr, flatten, tin both sides. Each strip must lie inside its window.
+   b) After both reflows and BEFORE the TO-220 parts. Preheat the board to 100-120 C, use a large iron tip and flux.
+   c) Solder the whole area, solder thickness <= 0.2 mm, wetted fillet along both long edges. No gap or void at the ENDS of a
+      strip: the current enters there. Start of A: Y 82.0 +/-0.5 mm, never below Y 81.4. Start of B: X 16.9-17.2.
+   d) Open vias below the strips: A 44, B 16, C 48, D 21, E 13 (not filled by the fab). They drink solder: tin the window first until the
+      barrels are full, then fit the strip. 17 of them end below a strip on BOTH sides: solder the bottom strips first and check that the
+      top window is still flat (bumps <= 0.2 mm, otherwise wick them off). Inspection: solder visible along >= 90 % of both long edges.
+      Cover NT1 with polyimide tape while strip E is soldered: E is BAT_N_PWR, pad 2 of NT1 is GND. A bridge there makes a second
+      star point and falsifies the current reading. Cut strip E to its drawn size +0 / -0.1 mm, keep it inside the window; after
+      soldering the visible gap between strip E and pad 2 of NT1 must be >= 0.3 mm.
+   e) Nearest foreign copper: strip E 0.45 mm (pad 2 of NT1), A 0.70 mm, B 0.85 mm, D 1.11 mm, C 1.2 mm. Trim the leads of
+      the TO-220 parts and of R25 to <= 1.5 mm. Inspect every edge with a magnifier, then measure with an ohmmeter: strips A, B, C
+      against each other and against DD, all FETs unpowered: no short.
+   f) Check of strips B and E: 10 A from J1_BAT_N into pad 1 of R_SH2, voltmeter on the lug pad and on that pad: calculated 1.25 mV at
+      20 C with strips, 2.3 mV without. Accept <= 1.6 mV.
+      Check of A, C and D with the FETs switched on (10 A, current-limited source), mean value of the six legs, 20 C:
+      pad 2 of R_SH2 to the source legs of Q211-Q216: calculated 2.2 mV, accept <= 2.8 mV (without strips 5.0 mV);
+      source legs of Q201-Q206 to the J2_PACK_N pad: calculated 2.1 mV, accept <= 2.7 mV (without strips 6.0 mV).
+   Then THT: 12x IRFB4110, Q4, R_SH2, connectors, then R25 last (it covers the access to R211G-R213G).
+   Before R25 is fitted: look at R211G-R213G and measure them (10 ohm +/-1 %). To rework them later, R25 must be removed first
+   (cut its silicone, unsolder it) and a new R25 fitted if its body or leads were damaged.
+4) Power terminals LAST: 10 mm2 cable lug on top of J1_BAT_P / J1_BAT_N / J2_PACK_N pad,
+   M5x16 A2 bolt + DIN 127 spring washer on lug side, DIN 125-A flat washer (10 mm)
+   + DIN 934 nut underneath. Torque <= 2.2 N.m. DO NOT use the wide 15 mm DIN 9021 washer: under
+   J1_BAT_N its edge reaches the BAT+ copper and only the solder mask separates them.
+5) TO-220 tabs are net DD: use insulating pads + shoulder washers on any common heatsink,
+   insulation >= 500 V DC, measure > 10 Mohm heatsink-to-DD before power.
+6) CAN termination JP501A/B: both fitted = 120 ohm ON, both removed = OFF.
+7) J4 -> R_SH1 Kelvin: prepared and labelled shielded twisted pair with XHP-2 housing. K2_P = R_SH1 terminal on the board (J1_BAT_N)
+   side, K2_N = battery side. J4 is at the left board edge, keep the cable away from T101-T108 and the gate tracks. A SWAPPED PAIR DOES NOT TRIP: do the 5 A check in section 5.
+   Harness connectors: genuine JST XHP-9 (2x, J201/J202), XHP-6 (J203), XHP-2 (J4), contact SXH-001T-P0.6, wire 22 AWG,
+   insulation 0.9-1.9 mm, JST-XH crimp tool. The 16 AWG leads of the fuse holders do not fit this contact: splice them to
+   the 22 AWG tap wire on the battery side.
+8) M3 mounting holes MH2, MH4, MH5 (silk text NYLON M3): NYLON screw, nut and standoff only,
+   head/washer <= 6 mm. Power copper runs close to these holes.
+9) Debug connectors J302/J303 (and J301 if ever fitted): the 3V3 pin is VREF ONLY. Never power the board from the
+   debugger while the battery is off (BQ76952 needs REGIN <= BAT): the 3.3 V / 5 V power output of
+   the J-Link or ST-Link must be switched off. J302 pin 1 has 100 k in series. Pins and nets:
+   J301: 1=+3V3, 2=SWDIO, 3=GND, 4=SWCLK, 5=GND, 6=SWO, 7=NC, 8=NC, 9=GND, 10=NRST
+   J302: 1=+3V3 through 100 k (sense only), 2=DBG_UART_TX, 3=DBG_UART_RX, 4=GND
+   J303: 1=+3V3, 2=SWDIO, 3=SWCLK, 4=GND, 5=NRST
+   PROGRAM THROUGH J303. J301 IS NOT FITTED (DNP): it carries the same signals and would sit only about
+   1 mm from the plugged J202 harness housing (estimate). It is not in the P&P files or in the order.
+10) R25: centre the body between its holes (body up to 50 x 11 mm, 1 mm from the board edge) and keep it at least 5 mm
+    above the board. Under a permanent fault it can get hot: +178 C above the air at 8.2 W (Royalohm PRW chart).
+    Stake R25 with silicone rated for at least 300 C, and the electrolytic capacitor with silicone, before vibration use.
+    TO-220 pins, R25
+    and the terminals are hand or selective soldered (bottom side is populated, no wave).
+11) Mark the torqued J1_BAT_N screw with paint. If it loosens, load current can look for a path
+    through the J4 Kelvin wires. After ANY harness change repeat the 5 A polarity check.
+12) Q3 and Q_ACHG: MMBT5401 pin 1 = B, 2 = E, 3 = C (onsemi datasheet, same as the board). If another brand is
+    delivered, compare its drawing first.
+13) Clean flux around R_PTO / D_PTO / R_PTD / C_PTO / Q_PTO (bottom, 10 Mohm node: flux residue shortens the wait time) and around U1/U3.
+14) Replacing U401 with hot air also reflows C_BST and C_F4: renew them.
+15) BEFORE ASSEMBLY, T101-T108: measure the leakage inductance of 3 pieces (LCR meter, 200 kHz, secondary
+    shorted). The Wurth data sheet gives no value; LTspice covers about 2 uH. If it is higher, do not fit them, ask first.
+    AFTER SOLDERING, BEFORE POWER: check T101-T108 for shorts (ohmmeter): each of the 4 terminals to GND and to its
+    neighbours. Tracks and tented vias run under these bodies; a scratched solder mask would short them.
+    AFTER ALL THT PARTS ARE SOLDERED, BEFORE POWER, FETs off: tented vias of another net lie close to these hand soldered pads, a
+    scratched mask can bridge them. Do not wipe the iron over the board around the pad. Ohmmeter, wait until capacitors are
+    charged; a bridge reads below 1 ohm, accept > 100 ohm:
+      to S_FET (pad 2 of R_SH2): Q4 pins 1 and 2 (closest, 0.20 mm copper to pad), Q211-Q216 pins 1 and 2;
+      to PACK_N (J2 lug pad): Q202 and Q206 pins 1 and 2;   to GND: J202 pins 2-5, 8 and 9, J303 pins 1, 2 and 5;
+      to ISO_GND: JP501B pin 1;   JP301 pin 1 to R318 pin 1 (DBG_RX_RAW), JP301 pin 2 to F106 pin 2 (SB_CELL_5), BUCK_PGOOD (R_PG pin 2) to GND.
+16) BEFORE ASSEMBLY, DZ1: measure the zener voltage at 12.5 mA (30 V supply does not reach it: use 35-40 V through 1 kohm
+    and adjust the current). Accept 28.5-31.5 V; if there is a choice fit a piece of 31.0 V or less.
+
+--------------------------------------------------------------------------------
+4b. APPROVED SUBSTITUTES (BOM column T) AND PARTS WITH POLARITY
+--------------------------------------------------------------------------------
+Schematic and P&P now show the substitute for U301, U3, U5, Q101-Q108, L401 (P&P) and F101-F109:
+  U301 STM32G473VBT6 (was STM32G474VET6; firmware must be built for 128 kB flash)
+  U3 MCP6562-E/SN (was TLV3202) | U5 SN74LVC2G74DCUR (was SN74LVC1G74)
+  T101-T108 Wurth 744870220 (was MSD1278-223; same land pattern and pinout; body dot = pin 1, TOP RIGHT)
+  Q101-Q108 IRLML0060 (was DMN6075S) | L401 VLS5045EX-330M (Y301 distance 12.9 mm center-to-center, >= 6.4 mm edge-to-edge) | D6 BAS16 (BAS16_R1_00001, unified across schematic, PCB, P&P, and BOM)
+  DZ1 Panjit 1N5936B_AY_10001 is a 1.5 W type (value text and P&P say 3 W = onsemi version). 1.5 W is enough:
+      at most 0.34 W in operation, 2.8 W for 100 ms and 5.6 W for 2 ms in the bus surges (data sheet limit 20 W and 85 W)
+  F101-F109 SIBA 153000-3, 3 A 32 V (was 63 V; the pack maximum is 29.2 V)
+  R101S-R108S 47 R 0.1 W: enough with firmware v3 (balancing stops at 0.3 V cell difference; max 84 mW,
+      LTspice). Do not raise that limit without a 0.2 W part | C101S-C108S 470 pF 100 V X7R | C201C-C209C 220 nF 25 V (cell to cell)
+  All substitutes were checked against the manufacturer datasheets on 2026-12-23 (pins, limits, footprint).
+  F101-F109 interrupt 50 A at 32 V. A short of the whole pack inside the board can exceed that: an in-line
+  fuse at the battery end of EVERY cell wire (9 wires) is MANDATORY: Littelfuse 0297005.WXNV, 5 A 32 V DC,
+  breaking capacity 1 kA, in a mini blade holder (BOM: F_TAP, FH_TAP). No unbranded fuses: no proven rating.
+Polarity (X/Y view from the top, silkscreen side up):
+  TVS1, TVS2A, TVS2B (SMCJ48A)  cathode band LEFT. Reversed = battery short circuit.
+  D7 band LEFT | D_SB_RST band DOWN | DZ1 band RIGHT (square pad) | C_DAMP + LEFT (square pad)
+  LED1, LED2 cathode RIGHT | U401 pin 1 TOP LEFT (it also fits rotated by 180 deg - check the dot)
+
+--------------------------------------------------------------------------------
+5. FIRMWARE / BRING-UP ITEMS (NOT FAB, BUT REQUIRED BEFORE POWER TEST)
+--------------------------------------------------------------------------------
+- BQ76952 REG1 must be set to 1.8 V and the DCHG pin to active-high on REG1 after EVERY AFE
+  reset (or in OTP). Measure TP31 = 1.8 V +/-5 %. Without it Q_DCHG never overrides CHG;
+  the Layer-2 hardware trip and the MCU control still work. (The old note said 3.3 V: wrong.)
+- J4 open wire is detected IN HARDWARE: with K2_P or K2_N open TP33 = 2.4 V, TP32 goes low and
+  the latch holds the DSG FETs off. Test: unplug J4 -> FAULT_5V (TP10) high, reset must not clear.
+- K2 polarity: draw 5 A discharge from a current-limited source; INA_ADC (TP8, bottom side) must rise. If it
+  stays 0 V the pair is swapped: do not go to higher current. THIS CHECK IS MANDATORY.
+- Trip calibration: compare INA_ADC with a reference ammeter at 5, 10 and 50 A in the final harness.
+  The calculated trip point MUST be 93-112 A (INA240A3DR.pdf p.19 Table 9-1: R29/R30 10 ohm external series resistance introduces 0.33 % gain error; no IB mismatch spec in datasheet -> final-harness calibration is mandatory; REJECT board if measured trip < 93 A).
+- Current calibration: set the BQ76952 CC gain at 10 A and 50 A against a reference ammeter
+  (removes the shunt tolerance and the 0.04 / 0.11 % tap error).
+- Precharge: max. load capacitance 3000 uF (firmware limit 100 ms; LTspice 28.19 V with R_PTO = 180 k even at C_PTO -25 % and extreme 105 C Vto = 0.64 V; shorted-output 105 C IR/100 + 50 nA leakage stays <= 5.19 W <= 7.0 W).
+  Hardware stops a stuck precharge into a short in ~0.35-0.46 s (at most 39.4 J in R25) and stops repeated tries: R25 stays <= 2.10 W (IR/10 + 10 nA), <= 3.14 W (IR/30 + 50 nA), and <= 3.97 W (IR/100 + 50 nA surface leakage) on average at 105 C (LTspice, well below 8.3 W limit and 7.0 W 70 %-derated target).
+  Clean flux thoroughly around PRE_TMR (R_PTO/D_PTO/R_PTD/C_PTO/Q_PTO), verify cleanliness, and apply local conformal coating over PRE_TMR before humid/hot operation.
+  Bench test (RELEASE GATE): 3 tries into a short, resistance shift of R25 <= 5 %; then PRECHG_EN toggled 0.1 s on / 0.15 s off for 60 s into a short: the current must stop within a few seconds and the temperature of R25 must stop rising. No crack in the body.
+  Measure with a thermal camera: solder joints of R25, board surface below it and pads of R211G-R213G <= 105 C. Repeat this test with the timer area heated to 85 C and 105 C (hot air). Do not put a probe on PRE_TMR (a 10 M probe changes the timer); measure G_PRE (gate of Q4) instead.
+- R25 single pulse, part of the same release gate, on a SPARE R25 off the board: 29.2 V for 0.9 s from a laboratory source (85 W, about 77 J, above
+  the worst case of 68 J), 3 times with 2 s pause, repeated once at -40 C if a chamber is available. Accept: resistance shift <= 5 % + 0.05 ohm,
+  no crack in the body.
+- +5V short circuit test: 1 s at 20 V and at 29.2 V input, current probe on L401: peak <= 2.0 A, U401 restarts by itself afterwards.
+- BQ76952 SLEEP must stay off: after 1 minute without current, Battery Status (0x12) bit 15 = 0.
+  Otherwise the two current readings can differ when a load starts and the firmware trips.
+- Reverse path check: DSG off, CHG_EN on, PACK_N at 29 V: +12V_L2 (TP4) must stay 11.5-12.6 V.
+- Thermal test (strips A-E fitted): 50 A until steady, then 84 A for 5 s. Thermal camera on R_SH2 pads 1 and 2 (the hottest copper by
+  calculation), on the lug areas of J1 and J2 with their via fields and on the TO-220 legs: <= 105 C. Also verify differential thermal symmetry:
+  |T(R29) - T(R30)| <= 3 K and |T(J4.1) - T(J4.2)| <= 3 K (2-D model: 0.48 K and 0.27 K at 50 A). 50 A continuous and the 84 A peak are released only after this step.
+- Radiated emission / C_Y1 bring-up gate (EMC-08): target pre-compliance class = CISPR 32 Class A / DO-160G Section 21 Category M (bench/UAV reference). Fit C_Y1 (470 pF Y1 4 kV, 10 mm pitch) ONLY if pre-compliance 180/360 MHz isoPower scan exceeds target margin by > 3 dB.
+- Firmware GPIO & HSE bring-up gates (MCU-02/04, RF-01/06): configure all unused STM32G473VBT6 GPIOs to GPIO_MODE_ANALOG in MX_GPIO_Init; set SWD/UART/logic outputs to GPIO_SPEED_FREQ_LOW or MEDIUM; measure HSE frequency at MCO (PA8) for FDCAN ppm tolerance and CANH/CANL 10-90 % rise time with RS = 0 ohm (accept t_r > 1.9 ns).
+- Bus surge test 46.3 V / 100 ms and 60 V / 2 ms: record VIN_U8 at pin 1 of DZ1. Calculated 30.8 V typical, 34.1 V with the
+  highest zener at 60 C, 34.9 V at 85 C. U8 (L78L12) is destroyed above 35 V: stop if it exceeds 34.5 V.
+- Driver supply: TP34 (+12V_DRV) must stay >= 10.5 V while DSG switches.
+- SWD clock <= 4 MHz.
+  Ambient limit (calculated, PCB <= 105 C): 50 A continuous only: 60 C with the heatsink, 25 C
+  without (corrected 2026-12-23: 6.4 W FET loss, still air, +79 C). 50 A plus the 84 A / 5 s peak:
+  45 C with the heatsink; WITHOUT a heatsink the peak after steady 50 A is NOT allowed.
+- Firmware: PB8 is BOOT0 only, never an output; ADC sampling time must suit the 8.6 kohm source
+  of INA_ADC; measure the HSE start-up and drive level (<= 100 uW). R305 stays 0R.
+- Cell 1 reading: VC0 is taken from the board GND (J201 pin 1 is not connected by design). The drop
+  of R_SH1 and of the battery minus cable adds to cell 1 (5 mV at 50 A for R_SH1 alone). Keep the
+  cable short and record the difference at 10 A and 50 A.
+- First power-up: current-limited supply, 8S resistor ladder, 1 A limit.
+================================================================================
